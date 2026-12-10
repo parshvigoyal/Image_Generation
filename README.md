@@ -40,6 +40,8 @@ The workflow follows these steps:
 5. Output image URL / binary response is returned
 6. Generated image can be stored, downloaded, or shared
 
+![The n8n image generation workflow](Image%20generation%20workflow%20ss.png)
+
 ---
 
 ## ⚙️ How It Works
@@ -127,7 +129,7 @@ Execute the workflow and generate AI-powered images instantly.
 
 ---
 
-## 👨‍💻 Author
+## 👩‍💻 Author
 
 **Parshvi Goyal**
 
