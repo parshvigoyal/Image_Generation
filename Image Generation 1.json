@@ -27,13 +27,13 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://api.cloudflare.com/client/v4/accounts/6d5da13363ffd275b6290850c17ee630/ai/run/@cf/stabilityai/stable-diffusion-xl-base-1.0\n",
+        "url": "=https://api.cloudflare.com/client/v4/accounts/YOUR_ACCOUNT_ID/ai/run/@cf/stabilityai/stable-diffusion-xl-base-1.0\n",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer WGMy0Ilk9Pb1Jbw7-Yb71xE9MvTPkXqe6Mikj-nk"
+              "value": "Bearer YOUR_CLOUDFLARE_API_TOKEN"
             },
             {
               "name": "Content-Type",

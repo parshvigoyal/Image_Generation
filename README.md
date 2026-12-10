@@ -1,150 +1,61 @@
-# 🎨 AI Image Generation Workflow using n8n
+# 🎨 PixelFlow: text-to-image with n8n
 
-An automated **Text-to-Image AI Generation Workflow** built using **n8n**.  
-This project takes a text prompt as input and generates AI-powered images using an Image Generation API such as **Stable Diffusion / SDXL**.
-
-It demonstrates workflow automation, API integration, and AI-powered content generation in a scalable and reusable way.
-
----
-
-## 🚀 Features
-
-- 📝 Text Prompt → AI Image Generation
-- ⚡ Fully Automated n8n Workflow
-- 🔗 API-based AI Integration
-- 🎯 Easy Prompt Customization
-- ♻️ Reusable & Scalable Architecture
-- 📦 JSON Workflow Support
-- 🌐 Real-time API Response Handling
-
----
-
-## 🛠️ Tech Stack
-
-- **n8n**
-- **Stable Diffusion / SDXL API**
-- **HTTP Request Nodes**
-- **JSON Data Handling**
-- **Webhook Automation**
-
----
-
-## 📌 Workflow Overview
-
-The workflow follows these steps:
-
-1. User provides a text prompt
-2. n8n workflow captures the input
-3. Prompt is sent to the AI Image Generation API
-4. AI model generates an image
-5. Output image URL / binary response is returned
-6. Generated image can be stored, downloaded, or shared
+An **n8n** workflow that turns a text prompt into an image with **Stable Diffusion XL**, running on **Cloudflare Workers AI**.
 
 ![The n8n image generation workflow](Image%20generation%20workflow%20ss.png)
 
 ---
 
-## ⚙️ How It Works
+## ⚙️ How it works
 
-### 🔹 Step 1: Input Prompt
-The workflow starts by receiving a custom text prompt from the user.
+| Node | What it does |
+|---|---|
+| **When clicking 'Execute workflow'** | Manual trigger that starts a run |
+| **Edit Fields** | Holds the `prompt` text (the sample is "Monkey eating pizza") |
+| **HTTP Request** | `POST`s `{"prompt": "..."}` to Cloudflare Workers AI's `@cf/stabilityai/stable-diffusion-xl-base-1.0` model with a Bearer token, and gets the generated image back |
 
-Example:
-```bash
-"A futuristic cyberpunk city at night"
-```
+The run returns the image as binary data in n8n, where you can preview it, download it or pass it to another node (for example to save it to Drive or post it somewhere).
 
-### 🔹 Step 2: API Request
-n8n sends the prompt to an AI Image Generation API using HTTP Request nodes.
-
-### 🔹 Step 3: Image Generation
-The AI model processes the prompt and creates a high-quality image.
-
-### 🔹 Step 4: Output Response
-The generated image is returned as:
-- Image URL
-- Binary File
-- JSON Response
+A screen recording of a run is in `VID_20251213_202756.mp4`.
 
 ---
 
-## 📂 Project Structure
+## 🔧 Setup
 
-```bash
-Image_Generation/
-│
-├── workflow.json
-├── README.md
-└── assets/
+1. **Get Cloudflare credentials.** In the Cloudflare dashboard, copy your **Account ID** and create an **API token** with *Workers AI* permission.
+2. **Import the workflow.** In n8n, choose **Import from file** and pick `Image Generation 1.json`.
+3. **Add your credentials.** In the **HTTP Request** node, replace `YOUR_ACCOUNT_ID` in the URL. For the token, the safest way is an n8n **Header Auth** credential (`Authorization: Bearer <token>`) instead of typing it into the node, so it never ends up in an exported workflow.
+4. **Set a prompt** in **Edit Fields**, then click **Execute workflow**.
+
+---
+
+## 📂 Files
+
+```
+Image Generation 1.json           the n8n workflow (credentials replaced with placeholders)
+Image generation workflow ss.png  screenshot of the workflow
+VID_20251213_202756.mp4           screen recording of a run
 ```
 
 ---
 
-## 🔧 Setup Instructions
+## 🛠 Tech Stack
 
-### 1️⃣ Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-```
-
-### 2️⃣ Import Workflow into n8n
-
-- Open n8n
-- Click **Import Workflow**
-- Upload the `workflow.json` file
-
-### 3️⃣ Configure API Keys
-
-Add your:
-- Stable Diffusion API Key
-- Hugging Face Token
-- Or any SDXL-compatible API credentials
-
-### 4️⃣ Run the Workflow
-
-Execute the workflow and generate AI-powered images instantly.
+- **n8n** (manual trigger, Set and HTTP Request nodes)
+- **Cloudflare Workers AI**
+- **Stable Diffusion XL** (`stable-diffusion-xl-base-1.0`)
+- REST API with JSON payloads
 
 ---
 
-## 📸 Use Cases
+## 🌟 Ideas for later
 
-- AI Art Generation
-- Content Creation
-- Thumbnail Generation
-- Social Media Assets
-- Creative Design Automation
-- Prompt Engineering Experiments
-
----
-
-## 🌟 Future Improvements
-
-- Multiple Image Variations
-- Style Selection
-- Negative Prompt Support
-- Image Upscaling
-- AI Image Editing
-- Prompt History Storage
+- A webhook or form trigger so anyone can send a prompt
+- Negative prompts, image size and number of steps as inputs
+- Saving each image with its prompt
 
 ---
 
 ## 👩‍💻 Author
 
-**Parshvi Goyal**
-
-- GitHub: https://github.com/parshvigoyal
-
----
-
-## 🔗 Repository Link
-
-```bash
-https://github.com/parshvigoyal/Image_Generation
-```
-
----
-
-## ⭐ Support
-
-If you like this project, consider giving it a ⭐ on GitHub!
+**Parshvi Goyal** · [Portfolio](https://parshvigoyal.github.io/parshvi-portfolio/) · [GitHub](https://github.com/parshvigoyal)
